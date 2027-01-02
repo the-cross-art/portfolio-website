@@ -16,12 +16,12 @@ export default function Home() {
       <Nav />
       <Hero />
       <Architecture />
+      <OpenSource />
       <About />
       <Experience />
-      <Projects />
-      <OpenSource />
       <Writing />
       <Stack />
+      <Projects />
       <Contact />
       <Footer />
     </main>

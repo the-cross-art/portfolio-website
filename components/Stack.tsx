@@ -18,7 +18,7 @@ const groups: { label: string; items: Item[] }[] = [
       { name: 'Triton',          icon: 'nvidia', href: 'https://developer.nvidia.com/triton-inference-server' },
       { name: 'Ray Serve',       icon: 'ray', href: 'https://docs.ray.io/en/latest/serve/index.html' },
       { name: 'SageMaker Async', mono: 'AWS', href: 'https://docs.aws.amazon.com/sagemaker/' },
-      { name: 'Seldon',          mono: 'Sd',  href: 'https://www.seldon.io' },
+      { name: 'Seldon',          mono: 'Sd',  href: 'https://seldon.io/' },
     ],
   },
   {
@@ -41,29 +41,21 @@ const groups: { label: string; items: Item[] }[] = [
     ],
   },
   {
-    label: 'data',
-    items: [
-      { name: 'Spark',      icon: 'apachespark',   href: 'https://spark.apache.org/docs/latest/' },
-      { name: 'Kafka',      icon: 'apachekafka',   href: 'https://kafka.apache.org/documentation/' },
-      { name: 'Airflow',    icon: 'apacheairflow', href: 'https://airflow.apache.org/docs/' },
-      { name: 'Snowflake',  icon: 'snowflake',     href: 'https://docs.snowflake.com' },
-      { name: 'Databricks', icon: 'databricks',    href: 'https://docs.databricks.com' },
-      { name: 'Delta Lake', icon: 'delta',         href: 'https://docs.delta.io' },
-      { name: 'DynamoDB',   mono: 'DDB',           href: 'https://docs.aws.amazon.com/dynamodb/' },
-      { name: 'Unity Catalog', mono: 'UC',         href: 'https://docs.databricks.com/data-governance/unity-catalog/' },
-    ],
-  },
-  {
     label: 'ml & ai',
     items: [
       { name: 'PyTorch',      icon: 'pytorch',     href: 'https://pytorch.org/docs/' },
       { name: 'Hugging Face', icon: 'huggingface', href: 'https://huggingface.co/docs' },
-      { name: 'LangChain',    icon: 'langchain',   href: 'https://python.langchain.com/docs/' },
-      { name: 'LangGraph',    mono: 'LG',          href: 'https://langchain-ai.github.io/langgraph/' },
       { name: 'MLflow',       icon: 'mlflow',      href: 'https://mlflow.org/docs/latest/' },
       { name: 'DVC',          icon: 'dvc',         href: 'https://dvc.org/doc' },
       { name: 'LoRA / QLoRA', mono: 'LoRA',        href: 'https://huggingface.co/docs/peft' },
       { name: 'Evidently',    mono: 'Ev',          href: 'https://docs.evidentlyai.com' },
+    ],
+  },
+  {
+    label: 'data',
+    items: [
+      { name: 'Spark',      icon: 'apachespark', href: 'https://spark.apache.org/docs/latest/' },
+      { name: 'Databricks', icon: 'databricks',  href: 'https://docs.databricks.com' },
     ],
   },
   {
@@ -103,7 +95,7 @@ function Mark({ item }: { item: Item }) {
   return (
     <span
       aria-hidden
-      className="grid h-[15px] min-w-[15px] shrink-0 place-items-center rounded-[3px] bg-slate-900/[0.07] px-[3px] font-mono text-[8px] font-medium leading-none text-slate-500 dark:bg-white/[0.09] dark:text-slate-400"
+      className="grid h-[15px] min-w-[15px] shrink-0 place-items-center rounded-[3px] bg-slate-900/[0.07] px-[3px] font-mono text-[8px] font-medium leading-none text-slate-600 dark:bg-white/[0.09] dark:text-slate-400"
     >
       {item.mono}
     </span>
@@ -141,7 +133,7 @@ export default function Stack() {
         <div className="divide-y divide-black/[0.05] dark:divide-white/[0.05]">
           {groups.map(({ label, items }) => (
             <div key={label} className="py-6 flex flex-col sm:flex-row gap-4 sm:gap-10">
-              <span className="font-mono text-xs text-slate-400 dark:text-slate-600 w-28 shrink-0 sm:pt-2">
+              <span className="font-mono text-xs text-slate-600 dark:text-slate-400 w-28 shrink-0 sm:pt-2">
                 {label}
               </span>
               <div className="flex flex-wrap gap-2">

@@ -4,12 +4,12 @@ import { useState, useEffect } from 'react'
 import { useTheme } from './ThemeProvider'
 
 const links = [
-  { href: '#about',    label: 'about'    },
-  { href: '#work',     label: 'work'     },
-  { href: '#projects', label: 'projects' },
-  { href: '#open-source', label: 'open source' },
-  { href: '#writing',  label: 'writing'  },
-  { href: '#contact',  label: 'contact'  },
+  { href: '/#open-source', label: 'featured' },
+  { href: '/#about',    label: 'about'    },
+  { href: '/#work',     label: 'work'     },
+  { href: '/#writing',  label: 'writing'  },
+  { href: '/#projects', label: 'projects' },
+  { href: '/#contact',  label: 'contact'  },
 ]
 
 function SunIcon() {
@@ -49,30 +49,27 @@ export default function Nav() {
       }`}
     >
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="font-mono text-sm text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors">
-          meimran.me
+        <a href="/" className="font-mono text-sm text-cyan-700 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors">
+          Imran Nazir
         </a>
 
-        {/* Desktop links + theme toggle */}
         <div className="hidden md:flex items-center gap-7">
           {links.map(l => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-slate-500 dark:text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+              className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
             >
               {l.label}
             </a>
           ))}
 
-          {/* Theme toggle */}
           <button
             onClick={e => {
               const r = e.currentTarget.getBoundingClientRect()
               toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
             }}
-            className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors p-1"
+            className="text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 transition-colors p-1"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
@@ -82,20 +79,19 @@ export default function Nav() {
             href="https://www.dropbox.com/scl/fi/rff4d1qic60bwgkodgo0q/imran_resume_mle.pdf?rlkey=00tq7rj7ltju1yqzw9in9ttpw&st=x9pgfz91&dl=0"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs px-3 py-1.5 border border-cyan-400/40 dark:border-cyan-400/30 text-cyan-600 dark:text-cyan-400 rounded-lg hover:bg-cyan-50 dark:hover:bg-cyan-400/10 transition-all"
+            className="text-xs px-3 py-1.5 border border-cyan-400/40 dark:border-cyan-400/30 text-cyan-700 dark:text-cyan-400 rounded-lg hover:bg-cyan-50 dark:hover:bg-cyan-400/10 transition-all"
           >
             resume ↗
           </a>
         </div>
 
-        {/* Mobile row: theme toggle + hamburger */}
         <div className="md:hidden flex items-center gap-3">
           <button
             onClick={e => {
               const r = e.currentTarget.getBoundingClientRect()
               toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
             }}
-            className="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition-colors p-1"
+            className="text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 transition-colors p-1"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
@@ -113,7 +109,6 @@ export default function Nav() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
       {menuOpen && (
         <div className="md:hidden border-t border-black/[0.05] dark:border-white/[0.05] bg-[#f7f8fa] dark:bg-[#0f0f18] px-6 py-5 flex flex-col gap-5">
           {links.map(l => (
@@ -121,7 +116,7 @@ export default function Nav() {
               key={l.href}
               href={l.href}
               onClick={() => setMenuOpen(false)}
-              className="text-sm text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"
+              className="text-sm text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
             >
               {l.label}
             </a>
@@ -130,7 +125,7 @@ export default function Nav() {
             href="https://www.dropbox.com/scl/fi/rff4d1qic60bwgkodgo0q/imran_resume_mle.pdf?rlkey=00tq7rj7ltju1yqzw9in9ttpw&st=x9pgfz91&dl=0"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-sm text-cyan-600 dark:text-cyan-400"
+            className="font-mono text-sm text-cyan-700 dark:text-cyan-400"
           >
             resume ↗
           </a>

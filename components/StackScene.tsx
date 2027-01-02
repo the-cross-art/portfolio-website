@@ -215,7 +215,7 @@ export default function StackScene() {
           'font-mono text-[9px] uppercase tracking-[0.18em] whitespace-nowrap px-1.5 py-0.5 rounded ' +
           'bg-white/85 dark:bg-[#07080c]/85'
         el.textContent = label
-        el.style.color = `#${color.toString(16).padStart(6, '0')}`
+        el.dataset.zoneInk = color.toString(16).padStart(6, '0')
         const o = new CSS2DObject(el)
         o.position.set(
           minX + 1.9,
@@ -403,30 +403,30 @@ export default function StackScene() {
 
         <div className="pointer-events-none absolute inset-0 p-5">
           <div className="flex items-start justify-between">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400 dark:text-slate-700">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-600 dark:text-slate-400">
               FIG 1
             </span>
-            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400 dark:text-slate-600">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-600 dark:text-slate-400">
               LLM INFERENCE STACK
             </span>
           </div>
         </div>
 
-        <div className="pointer-events-none absolute bottom-5 left-5 font-mono text-[10px] text-slate-400 dark:text-slate-700">
+        <div className="pointer-events-none absolute bottom-5 left-5 font-mono text-[10px] text-slate-600 dark:text-slate-400">
           drag to orbit · scroll to zoom · click a layer
         </div>
-        <div className="pointer-events-none absolute bottom-5 right-5 font-mono text-[10px] tabular-nums text-slate-400 dark:text-slate-600">
+        <div className="pointer-events-none absolute bottom-5 right-5 font-mono text-[10px] tabular-nums text-slate-600 dark:text-slate-400">
           {rps.toLocaleString('en-US')} req/s
         </div>
 
         {status === 'loading' && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center">
-            <span className="font-mono text-xs text-slate-400 dark:text-slate-700">building stack…</span>
+            <span className="font-mono text-xs text-slate-600 dark:text-slate-400">building stack…</span>
           </div>
         )}
         {status === 'unsupported' && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center px-6 text-center">
-            <span className="font-mono text-xs text-slate-500">
+            <span className="font-mono text-xs text-slate-600 dark:text-slate-400">
               WebGL isn&apos;t available here — the full topology is in the diagram on the home page.
             </span>
           </div>
@@ -472,7 +472,7 @@ export default function StackScene() {
                 {tier.lines.map(l => (
                   <div
                     key={l}
-                    className="font-mono text-[9px] leading-[1.6] text-slate-500 dark:text-slate-500"
+                    className="font-mono text-[9px] leading-[1.6] text-slate-600 dark:text-slate-400"
                   >
                     {l}
                   </div>
@@ -489,13 +489,13 @@ export default function StackScene() {
         })}
 
         <div className="mt-1 rounded-xl border-t border-black/[0.06] px-3 py-2.5 dark:border-white/[0.06]">
-          <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-slate-400 dark:text-slate-700">
+          <div className="font-mono text-[8px] uppercase tracking-[0.18em] text-slate-600 dark:text-slate-400">
             Observability
           </div>
           <div className="mt-1 grid grid-cols-2 gap-x-3">
             {OBSERVABILITY.map(([kind, tool]) => (
-              <div key={kind} className="font-mono text-[9px] text-slate-500 dark:text-slate-600">
-                <span className="text-slate-400 dark:text-slate-700">{kind}</span> {tool}
+              <div key={kind} className="font-mono text-[9px] text-slate-600 dark:text-slate-400">
+                <span className="text-slate-600 dark:text-slate-400">{kind}</span> {tool}
               </div>
             ))}
           </div>

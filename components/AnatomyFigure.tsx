@@ -318,10 +318,10 @@ export default function AnatomyFigure({
       >
         <div className={`pointer-events-none absolute inset-0 z-10 p-5 ${bare ? 'hidden' : ''}`}>
           <div className="flex items-start justify-between">
-            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400 dark:text-slate-700">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-600 dark:text-slate-400">
               {fig.fig}
             </span>
-            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400 dark:text-slate-600">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-slate-600 dark:text-slate-400">
               {fig.title}
             </span>
           </div>
@@ -338,7 +338,7 @@ export default function AnatomyFigure({
             e.stopPropagation()
             setHeld(prev => (prev === id ? null : id))
           }}
-          dangerouslySetInnerHTML={{ __html: fig.svg }}
+          dangerouslySetInnerHTML={{ __html: fig.svg.replace('role="img"', `role="img" aria-label="${fig.title.toLowerCase()}"`) }}
         />
 
         {/* the request in flight, over the art and out of the way of hits */}
@@ -352,10 +352,10 @@ export default function AnatomyFigure({
         </svg>
 
         <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-6 p-5 ${bare ? 'hidden' : ''}`}>
-          <span className="font-mono text-[10px] text-slate-400 dark:text-slate-600">
+          <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400">
             {current ? current.spec.join('  ·  ') : 'hover a part · click to hold'}
           </span>
-          <span className="shrink-0 font-mono text-[10px] tabular-nums text-slate-400 dark:text-slate-500">
+          <span className="shrink-0 font-mono text-[10px] tabular-nums text-slate-600 dark:text-slate-400">
             {current ? `${current.name} · ${current.part}` : <Readout {...fig.readout} />}
           </span>
         </div>
@@ -369,7 +369,7 @@ export default function AnatomyFigure({
             {current.detail}
           </p>
         ) : (
-          <p className="max-w-3xl font-mono text-[11px] leading-relaxed text-slate-400 dark:text-slate-600">
+          <p className="max-w-3xl font-mono text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
             {fig.blurb}
           </p>
         )}

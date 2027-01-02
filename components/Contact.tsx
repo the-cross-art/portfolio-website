@@ -16,36 +16,32 @@ export default function Contact() {
         </div>
 
         <div className="max-w-2xl">
+          <p className="text-slate-900 dark:text-slate-200 text-xl font-medium mb-3">Let&apos;s talk.</p>
+          <p className="text-slate-700 dark:text-slate-400 text-sm leading-relaxed mb-7">
+            Questions about LLM inference infrastructure, Kubernetes or GPU systems, or about
+            the writing, are welcome by email.
+          </p>
 
-          <div>
-            <p className="text-slate-900 dark:text-slate-200 text-xl font-medium mb-3">Let&apos;s talk.</p>
-            <p className="text-slate-700 dark:text-slate-500 text-sm leading-relaxed mb-7">
-              Open to conversations about LLM infrastructure, MLOps architecture, or GPU systems.
-              Happy to connect on collaborations, technical writing, or speaking opportunities.
-            </p>
+          <a
+            href="mailto:imrannaz326@gmail.com"
+            className="font-mono text-sm text-cyan-700 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors block mb-8"
+          >
+            imrannaz326@gmail.com ↗
+          </a>
 
-            <a
-              href="mailto:imrannaz326@gmail.com"
-              className="font-mono text-sm text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors block mb-8"
-            >
-              imrannaz326@gmail.com ↗
-            </a>
-
-            <div className="flex flex-wrap gap-2.5">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2 border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:border-black/[0.15] dark:hover:border-white/[0.18] text-xs font-mono transition-all"
-                >
-                  {s.label} ↗
-                </a>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-2.5">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:border-black/[0.15] dark:hover:border-white/[0.18] text-xs font-mono transition-all"
+              >
+                {s.label} ↗
+              </a>
+            ))}
           </div>
-
         </div>
       </div>
     </section>

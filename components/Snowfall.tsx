@@ -3,8 +3,6 @@
 import { useEffect, useRef } from 'react'
 import styles from './Snowfall.module.css'
 
-// Add data-snow-surface to make any other element collect snow.
-// Add data-snow-ignore to stop an element itself from collecting snow.
 const SNOW = {
   minFlakes: 40,
   maxFlakes: 80,
@@ -136,7 +134,6 @@ function createSprite(crystal: boolean, dark: boolean): HTMLCanvasElement {
   }
   return sprite
 }
-
 
 function visibleColor(color: string): boolean {
   return !!color && color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)' && !/\/\s*0\)$/.test(color)
@@ -272,7 +269,7 @@ export default function Snowfall() {
       geometryDirty = true
     }, { rootMargin: '40px' })
 
-    // Walk only the outer content: skip the interiors of cards and SVG drawings.
+    // Only outer elements are tracked; card interiors and SVG internals are skipped.
     const discover = () => {
       const next: Entry[] = []
       const fixedCache = new Map<Element, boolean>()
@@ -288,10 +285,12 @@ export default function Snowfall() {
         return result
       }
 
-      const add = (el: Element, kind: Kind, style?: CSSStyleDeclaration, fixed = false) => {
-        const radius = style ? parseFloat(style.borderTopLeftRadius) || 0 : 0
-        const radiusRight = style ? parseFloat(style.borderTopRightRadius) || 0 : 0
-        next.push({ el, text: null, kind, fixed: fixed || isFixed(el), radius, radiusRight })
+      const add = (el: Element, kind: Kind, style: CSSStyleDeclaration) => {
+        next.push({
+          el, text: null, kind, fixed: isFixed(el),
+          radius: parseFloat(style.borderTopLeftRadius) || 0,
+          radiusRight: parseFloat(style.borderTopRightRadius) || 0,
+        })
       }
 
       const walk = (el: Element) => {
@@ -299,23 +298,21 @@ export default function Snowfall() {
         const tag = el.tagName.toLowerCase()
         if (['script', 'style', 'noscript', 'template', 'link', 'meta'].includes(tag)) return
 
-        const ignored = el.hasAttribute('data-snow-ignore')
-        const explicit = el.hasAttribute('data-snow-surface')
         const style = getComputedStyle(el)
         if (style.display === 'none') return
 
         if (tag === 'nav') {
-          add(el, 'protect', style, true)
+          add(el, 'protect', style)
           return
         }
 
         // Decorative background fields remain open to falling snow.
         if (tag === 'canvas' && el.getAttribute('aria-hidden') === 'true' &&
-            style.pointerEvents === 'none' && !explicit) return
+            style.pointerEvents === 'none') return
 
         const html = el instanceof HTMLElement
-        let box = explicit
-        if (!box && !ignored && html && el !== document.body && tag !== 'main' && el !== document.documentElement) {
+        let box = false
+        if (html && el !== document.body && tag !== 'main' && el !== document.documentElement) {
           const border = (side: 'Top' | 'Right' | 'Bottom' | 'Left') =>
             parseFloat(style[`border${side}Width`]) > 0 &&
             style[`border${side}Style`] !== 'none' &&
@@ -329,15 +326,15 @@ export default function Snowfall() {
 
         const media = ['img', 'video', 'canvas', 'iframe', 'svg', 'object', 'embed'].includes(tag)
         const control = ['input', 'textarea', 'select'].includes(tag)
-        if (!ignored && (box || media || control)) {
+        if (box || media || control) {
           const r = el.getBoundingClientRect()
           // Hidden elements stay tracked so they can appear without a DOM insertion.
           const largeEnough = r.width >= 56 && r.height >= 24
           // Unframed SVG drawings have no physical top edge; keep them clear
           // without drawing a snow line in the empty space above them.
           const hiddenInitially = r.width === 0 && r.height === 0
-          const collects = explicit || (tag !== 'svg' && (largeEnough || (hiddenInitially && (box || media))));
-          add(el, collects ? 'surface' : 'protect', style, false)
+          const collects = tag !== 'svg' && (largeEnough || (hiddenInitially && (box || media)))
+          add(el, collects ? 'surface' : 'protect', style)
           return
         }
 
@@ -535,7 +532,6 @@ export default function Snowfall() {
       }
       if (SNOW.groundPile) drawPile(ground, groundRegion(), SNOW.maxGroundHeight)
 
-      // Remove every flake and snow cap from the interiors of readable content.
       ctx.globalCompositeOperation = 'destination-out'
       ctx.fillStyle = '#000'
       ctx.beginPath()
@@ -618,7 +614,6 @@ export default function Snowfall() {
           continue
         }
 
-        // Scrolling or sideways drift can put a flake inside content.
         const covered = visibleProtected.find(r => inside(r, x, f.y))
         if (covered) {
           if (covered.entry && !covered.entry.text && covered.entry.kind === 'surface') {
@@ -763,8 +758,7 @@ export default function Snowfall() {
         }
         if (record.type === 'attributes') {
           geometryDirty = true
-          if (record.attributeName === 'class' || record.attributeName === 'hidden' ||
-              record.attributeName === 'data-snow-surface' || record.attributeName === 'data-snow-ignore') {
+          if (record.attributeName === 'class' || record.attributeName === 'hidden') {
             discoveryDirty = true
           }
           continue
@@ -793,7 +787,7 @@ export default function Snowfall() {
       childList: true,
       characterData: true,
       attributes: true,
-      attributeFilter: ['class', 'style', 'hidden', 'open', 'data-snow-surface', 'data-snow-ignore'],
+      attributeFilter: ['class', 'style', 'hidden', 'open'],
     })
 
     return () => {
@@ -815,5 +809,5 @@ export default function Snowfall() {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className={styles.snow} aria-hidden="true" data-snowfall="" />
+  return <canvas ref={canvasRef} className={styles.snow} aria-hidden="true" />
 }

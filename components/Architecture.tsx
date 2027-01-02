@@ -2,6 +2,16 @@
 
 import { Fragment, useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
+import {
+  CLIENTS,
+  EDGE,
+  GATEWAY,
+  ROUTER,
+  FRONTIER,
+  SELF_HOSTED as SHARED_SELF_HOSTED,
+  GPU,
+  OBSERVABILITY,
+} from './stackTopology'
 
 /* ── Packet traffic ──
  * Uneven arrivals on purpose: two close together, then a gap. A fixed
@@ -129,7 +139,7 @@ function Stage({
       {lines && (
         <div className="mt-1.5 space-y-[2px]">
           {lines.map(l => (
-            <div key={l} className="font-mono text-[8px] leading-snug text-slate-500 dark:text-slate-500">
+            <div key={l} className="font-mono text-[8px] leading-snug text-slate-600 dark:text-slate-400">
               {l}
             </div>
           ))}
@@ -161,7 +171,7 @@ function Zone({
     >
       <span
         className={`absolute -top-[7px] left-4 bg-[#f7f8fa] px-2 font-mono text-[8px] uppercase tracking-wider dark:bg-[#0a0a0f] ${
-          accent ? 'text-cyan-600 dark:text-cyan-400' : 'text-slate-500 dark:text-slate-500'
+          accent ? 'text-cyan-700 dark:text-cyan-400' : 'text-slate-600 dark:text-slate-400'
         }`}
       >
         {label}
@@ -187,14 +197,14 @@ function Throughput() {
   }, [])
 
   return (
-    <span className="font-mono text-[11px] tabular-nums text-cyan-600 dark:text-cyan-400">
-      {rps.toLocaleString('en-US')} <span className="text-slate-400 dark:text-slate-600">req/s</span>
+    <span className="font-mono text-[11px] tabular-nums text-cyan-700 dark:text-cyan-400">
+      {rps.toLocaleString('en-US')} <span className="text-slate-600 dark:text-slate-400">req/s</span>
     </span>
   )
 }
 
 
-/* ── Topology data, defined once ──
+/* ── Topology data, from stackTopology.ts ──
  * Rendered left-to-right on wide screens and top-to-bottom on narrow ones,
  * so phones get the real topology instead of a horizontal scrollbar.
  */
@@ -202,68 +212,21 @@ type ChainNode =
   | { kind: 'stage'; label: string; lines: string[]; variant: Variant; w: number; glow?: boolean }
   | { kind: 'split'; w: number; options: { label: string; lines: string[] }[] }
 
-const CLIENTS = { label: 'CLIENTS', lines: ['web · mobile', 'API consumers · agents'] }
+const WIDTH: Record<string, number> = { llmd: 130, engines: 138, optimisation: 108 }
 
-const EDGE = {
-  label: 'EDGE & SECURITY',
-  lines: ['CDN · API gateway · WAF', 'rate limiting · auth'],
-}
-
-/* Front door. Owns the unified API surface, spend and retries —
-   it is also what actually calls the frontier providers. */
-const GATEWAY = {
-  label: 'LLM GATEWAY — LiteLLM',
-  lines: [
-    'OpenAI-compatible API',
-    'provider routing · load balancing',
-    'retries · fallbacks',
-    'rate limits · budgets · cost tracking',
-  ],
-}
-
-/* Decides which model class answers; the gateway then executes it. */
-const ROUTER = {
-  label: 'SEMANTIC ROUTER',
-  lines: [
-    'prompt / task classification',
-    'model selection',
-    'quality · cost · latency policy',
-    'reasoning vs fast path',
-  ],
-}
-
-const FRONTIER = {
-  label: 'FRONTIER MODELS',
-  lines: ['OpenAI · Anthropic', 'Gemini · Bedrock · Azure', 'called through LiteLLM'],
-}
-
-/* Everything inside the cluster, in order. */
-const SELF_HOSTED: ChainNode[] = [
-  {
-    kind: 'stage', label: 'llm-d CONTROL PLANE', variant: 'serving', w: 130,
-    lines: ['request scheduling', 'KV-cache-aware routing', 'GPU-aware placement'],
-  },
-  {
-    kind: 'split', w: 100,
-    options: [
-      { label: 'FAST MODELS', lines: ['Qwen · Llama'] },
-      { label: 'REASONING',   lines: ['DeepSeek · GPT-OSS'] },
-    ],
-  },
-  {
-    kind: 'stage', label: 'INFERENCE ENGINES', variant: 'serving', w: 138,
-    lines: ['vLLM · SGLang · Triton', 'prefix cache · PagedAttention', 'continuous batching', 'speculative decoding'],
-  },
-  {
-    kind: 'stage', label: 'MODEL OPTIMIZATION', variant: 'serving', w: 108,
-    lines: ['LoRA · QLoRA', 'AWQ · GPTQ', 'FP8 · INT4'],
-  },
-]
-
-const GPU = {
-  label: 'GPU NODE POOLS',
-  lines: ['H100 · H200 · B200 · A100', 'tensor · pipeline · expert parallelism'],
-}
+/* Everything inside the cluster, in order. The 2D diagram draws the model
+   tier as two stacked boxes, one per line of the shared entry. */
+const SELF_HOSTED: ChainNode[] = SHARED_SELF_HOSTED.map(t =>
+  t.id === 'models'
+    ? {
+        kind: 'split', w: 100,
+        options: [
+          { label: 'FAST MODELS', lines: [t.lines[0]] },
+          { label: 'REASONING',   lines: [t.lines[1]] },
+        ],
+      }
+    : { kind: 'stage', label: t.label, lines: t.lines, variant: 'serving', w: WIDTH[t.id] },
+)
 
 function ChainStage({ node, vertical }: { node: ChainNode; vertical: boolean }) {
   const sizing = vertical ? 'w-full' : 'shrink-0'
@@ -302,7 +265,7 @@ function Fork() {
 /* Small label on a branch, so the two routes off the router are named. */
 function BranchTag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="font-mono text-[8px] uppercase tracking-wider text-slate-400 dark:text-slate-600">
+    <span className="font-mono text-[8px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
       {children}
     </span>
   )
@@ -314,7 +277,7 @@ const GpuFigure = dynamic(() => import('./GpuFigure'), {
   ssr: false,
   loading: () => (
     <div className="grid h-[clamp(360px,52vh,640px)] place-items-center rounded-2xl border border-black/[0.07] dark:border-white/[0.06]">
-      <span className="font-mono text-xs text-slate-400 dark:text-slate-700">drawing the figure…</span>
+      <span className="font-mono text-xs text-slate-600 dark:text-slate-400">drawing the figure…</span>
     </div>
   ),
 })
@@ -323,7 +286,7 @@ const StackScene = dynamic(() => import('./StackScene'), {
   ssr: false,
   loading: () => (
     <div className="grid h-[clamp(420px,70vh,760px)] place-items-center rounded-2xl border border-black/[0.07] dark:border-white/[0.06]">
-      <span className="font-mono text-xs text-slate-400 dark:text-slate-700">loading 3D…</span>
+      <span className="font-mono text-xs text-slate-600 dark:text-slate-400">loading 3D…</span>
     </div>
   ),
 })
@@ -351,7 +314,7 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
           className={`${v === '2d' ? '' : 'hidden lg:inline-block'} rounded-md px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
             view === v
               ? 'bg-cyan-50 text-cyan-700 dark:bg-cyan-400/15 dark:text-cyan-300'
-              : 'text-slate-500 hover:text-slate-800 dark:text-slate-500 dark:hover:text-slate-300'
+              : 'text-slate-600 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-300'
           }`}
         >
           {VIEW_LABEL[v]}
@@ -388,7 +351,7 @@ export default function Architecture() {
           <h2 className="font-mono text-sm text-slate-600 dark:text-slate-400">
             LLM Inference Stack
           </h2>
-          <span className="font-mono text-[11px] text-slate-400 dark:text-slate-600">
+          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
             production topology
           </span>
           <span className="ml-auto flex items-center gap-3">
@@ -492,22 +455,17 @@ export default function Architecture() {
             <div className="mt-4 rounded-xl border border-dashed border-black/[0.10] px-4 py-3 dark:border-white/[0.10]">
               <div className="mb-2 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-green-500 dark:bg-green-400" />
-                <span className="font-mono text-[9px] uppercase tracking-wider text-slate-500 dark:text-slate-500">
+                <span className="font-mono text-[9px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   Observability
                 </span>
-                <span className="ml-auto font-mono text-[8px] text-slate-400 dark:text-slate-700">
+                <span className="ml-auto font-mono text-[8px] text-slate-600 dark:text-slate-400">
                   instruments every tier above
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
-                {[
-                  ['metrics', 'Prometheus'],
-                  ['dashboards', 'Grafana'],
-                  ['logs', 'CloudWatch'],
-                  ['traces', 'OpenTelemetry'],
-                ].map(([kind, tool]) => (
+                {OBSERVABILITY.map(([kind, tool]) => (
                   <div key={kind}>
-                    <div className="font-mono text-[8px] text-slate-400 dark:text-slate-600">{kind}</div>
+                    <div className="font-mono text-[8px] text-slate-600 dark:text-slate-400">{kind}</div>
                     <div className="font-mono text-[10px] text-slate-600 dark:text-slate-400">{tool}</div>
                   </div>
                 ))}
@@ -527,10 +485,10 @@ export default function Architecture() {
             <span className="font-mono text-[11px] text-slate-700 dark:text-slate-300">
               anatomy of a token
             </span>
-            <span className="hidden font-mono text-[11px] text-slate-400 sm:inline dark:text-slate-600">
+            <span className="hidden font-mono text-[11px] text-slate-600 sm:inline dark:text-slate-400">
               how a request becomes a token, scale by scale
             </span>
-            <span className="font-mono text-[11px] text-cyan-600 transition-transform group-hover:translate-x-0.5 dark:text-cyan-400">
+            <span className="font-mono text-[11px] text-cyan-700 transition-transform group-hover:translate-x-0.5 dark:text-cyan-400">
               →
             </span>
           </a>
@@ -538,9 +496,9 @@ export default function Architecture() {
 
         <p className="mt-5 flex items-center justify-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400" />
-          <span className="font-mono text-[11px] font-medium text-cyan-600 dark:text-cyan-300">Imran</span>
-          <span className="text-slate-300 dark:text-slate-700">·</span>
-          <span className="font-mono text-[11px] text-slate-500">designs &amp; operates this stack</span>
+          <span className="font-mono text-[11px] font-medium text-cyan-700 dark:text-cyan-300">Imran</span>
+          <span className="text-slate-600 dark:text-slate-400">·</span>
+          <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">designs &amp; operates this stack</span>
         </p>
       </div>
     </section>

@@ -51,11 +51,11 @@ export default function HeroTelemetry({ focused }: { focused: Station | null }) 
         <div>
           <p className="font-mono text-[13px] text-cyan-700 dark:text-cyan-300">
             {focused.name}
-            <span className="ml-2 text-slate-400 dark:text-slate-600">{focused.part}</span>
+            <span className="ml-2 text-slate-600 dark:text-slate-400">{focused.part}</span>
           </p>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
             {focused.spec.map(s => (
-              <li key={s} className="font-mono text-[11px] text-slate-500 dark:text-slate-500">
+              <li key={s} className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
                 {s}
               </li>
             ))}
@@ -67,9 +67,9 @@ export default function HeroTelemetry({ focused }: { focused: Station | null }) 
             <div key={label}>
               <dt className="font-mono text-base tabular-nums text-slate-800 dark:text-slate-200">
                 {value ?? <Bandwidth />}
-                {unit && <span className="ml-1 text-[11px] text-slate-400 dark:text-slate-600">{unit}</span>}
+                {unit && <span className="ml-1 text-[11px] text-slate-600 dark:text-slate-400">{unit}</span>}
               </dt>
-              <dd className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-500">{label}</dd>
+              <dd className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-400">{label}</dd>
             </div>
           ))}
         </dl>

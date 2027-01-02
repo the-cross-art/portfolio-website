@@ -8,9 +8,9 @@
    so page load never animates colours from a wrong start.
    Skipped entirely during a View Transition, which does
    its own circular reveal instead. */
-html.theme-ready:not(.vt-active) *,
-html.theme-ready:not(.vt-active) *::before,
-html.theme-ready:not(.vt-active) *::after {
+html.theme-ready *,
+html.theme-ready *::before,
+html.theme-ready *::after {
   transition:
     background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
     border-color     0.28s cubic-bezier(0.4, 0, 0.2, 1),
@@ -60,6 +60,7 @@ html.theme-ready:not(.vt-active) *::after {
 /* ── Base ──────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -93,13 +94,6 @@ html.dark ::selection {
 }
 
 /* ── Keyframes ─────────────────────────────── */
-@keyframes flowDot {
-  0%   { left: -6px;               opacity: 0; }
-  8%   {                            opacity: 1; }
-  92%  {                            opacity: 1; }
-  100% { left: calc(100% + 6px);   opacity: 0; }
-}
-
 /* Packet traffic along the inference path.
    Transform-based so it stays on the compositor.
    --p-op varies per packet so arrivals read as uneven weight. */
@@ -118,13 +112,6 @@ html.dark ::selection {
   100% { transform: translate3d(var(--p-travel, 46px), -50%, 0); opacity: 0; }
 }
 
-@keyframes flowDotV {
-  0%   { top: -6px;               opacity: 0; }
-  8%   {                           opacity: 1; }
-  92%  {                           opacity: 1; }
-  100% { top: calc(100% + 6px);   opacity: 0; }
-}
-
 @keyframes pulseGlow {
   0%, 100% {
     box-shadow: 0 0 8px rgba(34,211,238,0.25), 0 0 0 1px rgba(34,211,238,0.2);
@@ -134,15 +121,21 @@ html.dark ::selection {
   }
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: translateY(0);    }
-}
-
-.animate-fade-in-up { animation: fadeInUp 0.65s ease-out forwards; }
-
 /* used by the hero figure, which fades in once its chunk arrives */
 @keyframes fade-in {
   from { opacity: 0 }
   to   { opacity: 1 }
 }
+
+[data-zone-ink="8fa0bb"] { color: #475569; }
+[data-zone-ink="66a6f5"] { color: #1d4ed8; }
+[data-zone-ink="a98cf7"] { color: #6d28d9; }
+[data-zone-ink="2ad3ec"] { color: #0e7490; }
+[data-zone-ink="6fe4f5"] { color: #0e7490; }
+[data-zone-ink="94a3b8"] { color: #475569; }
+.dark [data-zone-ink="8fa0bb"] { color: #8fa0bb; }
+.dark [data-zone-ink="66a6f5"] { color: #66a6f5; }
+.dark [data-zone-ink="a98cf7"] { color: #a98cf7; }
+.dark [data-zone-ink="2ad3ec"] { color: #2ad3ec; }
+.dark [data-zone-ink="6fe4f5"] { color: #6fe4f5; }
+.dark [data-zone-ink="94a3b8"] { color: #94a3b8; }

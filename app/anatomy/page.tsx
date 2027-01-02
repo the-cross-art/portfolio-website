@@ -9,7 +9,7 @@ const NodeFigure = dynamic(() => import('@/components/NodeFigure'), { ssr: false
 const GpuFigure = dynamic(() => import('@/components/GpuFigure'), { ssr: false })
 
 export const metadata: Metadata = {
-  title: 'Anatomy of a token — Imran Nazir',
+  title: 'Anatomy of a token | Imran Nazir',
   description:
     'One request followed down four scales — network, serving node, accelerator, multiprocessor — and why memory bandwidth, not compute, sets the price of a token.',
 }
@@ -43,7 +43,7 @@ function Section({
   return (
     <section className="mt-20">
       <div className="mb-6 flex items-center gap-4">
-        <span className="font-mono text-sm text-cyan-600 dark:text-cyan-400">{n}</span>
+        <span className="font-mono text-sm text-cyan-700 dark:text-cyan-400">{n}</span>
         <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{title}</h2>
         <div className="h-px flex-1 bg-black/[0.06] dark:bg-white/[0.05]" />
       </div>
@@ -74,7 +74,7 @@ export default function AnatomyPage() {
 
           <a
             href="/#architecture"
-            className="font-mono text-[11px] text-slate-500 transition-colors hover:text-cyan-600 dark:text-slate-500 dark:hover:text-cyan-400"
+            className="font-mono text-[11px] text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-400"
           >
             ← back to the stack
           </a>
@@ -89,7 +89,7 @@ export default function AnatomyPage() {
               multiprocessor on that chip. This follows it down — and explains why the last
               few millimetres of the journey set the price of everything above them.
             </p>
-            <p className="mt-4 font-mono text-[11px] text-slate-400 dark:text-slate-600">
+            <p className="mt-4 font-mono text-[11px] text-slate-600 dark:text-slate-400">
               figures drawn with the anatomy kit · hover any part · click to hold it
             </p>
           </header>
@@ -184,7 +184,7 @@ export default function AnatomyPage() {
                   <span className="w-28 shrink-0 font-mono text-[12px] text-slate-800 dark:text-slate-200">
                     {row.level}
                   </span>
-                  <span className="w-40 shrink-0 font-mono text-[11px] text-slate-500">{row.size}</span>
+                  <span className="w-40 shrink-0 font-mono text-[11px] text-slate-600 dark:text-slate-400">{row.size}</span>
                   <span className="w-24 shrink-0 font-mono text-[11px] text-cyan-700 dark:text-cyan-300">
                     {row.cost}
                   </span>
@@ -217,7 +217,7 @@ export default function AnatomyPage() {
 
             <div className="mt-5 max-w-3xl rounded-2xl border border-black/[0.07] bg-white/60 px-5 py-4 font-mono text-[13px] leading-relaxed text-slate-700 dark:border-white/[0.07] dark:bg-white/[0.02] dark:text-slate-300">
               70 GB ÷ 8 TB/s ≈ <span className="text-cyan-700 dark:text-cyan-300">8.75 ms</span> per token
-              <span className="text-slate-400 dark:text-slate-600"> → about 114 tokens/s, batch of one</span>
+              <span className="text-slate-600 dark:text-slate-400"> → about 114 tokens/s, batch of one</span>
             </div>
 
             <Prose>
@@ -250,7 +250,7 @@ export default function AnatomyPage() {
                     <span className="font-mono text-[13px] text-slate-800 dark:text-slate-200">
                       {row.lever}
                     </span>
-                    <span className="rounded border border-black/[0.07] bg-black/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:border-white/[0.07] dark:bg-white/[0.04]">
+                    <span className="rounded border border-black/[0.07] bg-black/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:text-slate-400 dark:border-white/[0.07] dark:bg-white/[0.04]">
                       {row.layer}
                     </span>
                   </div>

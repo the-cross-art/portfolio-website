@@ -6,7 +6,7 @@ import HeroTelemetry from './HeroTelemetry'
 import type { Station } from './AnatomyFigure'
 
 const LINKS = [
-  { label: 'view work', href: '#projects', primary: true },
+  { label: 'view work', href: '#open-source', primary: true },
   { label: 'read writing', href: '#writing' },
 ]
 
@@ -40,25 +40,26 @@ export default function Hero() {
       <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)]">
 
         <div className="relative z-10">
-          <p className="font-mono text-sm text-slate-400 dark:text-slate-600">
-            <span className="text-cyan-600 dark:text-cyan-500">~</span> $ whoami
+          <p className="font-mono text-sm text-slate-600 dark:text-slate-400">
+            <span className="text-cyan-700 dark:text-cyan-500">~</span> $ whoami
           </p>
 
           <h1 className="mt-6 text-5xl font-bold tracking-tight text-slate-900 md:text-6xl dark:text-slate-100">
             Imran Nazir
           </h1>
 
-          <p className="mt-3 text-base text-cyan-600 md:text-lg dark:text-cyan-400">
+          <p className="mt-3 text-base text-cyan-700 md:text-lg dark:text-cyan-400">
             AI Applied Engineer II at QuillBot
           </p>
 
           <p className="mt-7 text-lg leading-relaxed text-slate-800 dark:text-slate-300">
             I build the infrastructure that LLMs run on{' '}
-            <span className="text-cyan-600 dark:text-cyan-400">at scale.</span>
+            <span className="text-cyan-700 dark:text-cyan-400">at scale.</span>
           </p>
 
-          <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-500">
-            Civil Engineering grad, self-taught, now serving 50M+ users.
+          <p className="mt-2 text-base leading-relaxed text-slate-600 dark:text-slate-400">
+            I make LLMs fast and cheap in production: llm-d, vLLM and SGLang on Kubernetes,
+            with merged open-source work in vLLM, Hugging Face Transformers and CTranslate2.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -83,7 +84,7 @@ export default function Hero() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-slate-500 underline-offset-4 transition-colors hover:text-cyan-600 hover:underline dark:text-slate-500 dark:hover:text-cyan-400"
+                  className="text-slate-600 underline-offset-4 transition-colors hover:text-cyan-700 hover:underline dark:text-slate-400 dark:hover:text-cyan-400"
                 >
                   {label}
                 </a>
@@ -103,7 +104,7 @@ export default function Hero() {
 
       <a
         href="#architecture"
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[11px] text-slate-400 transition-colors hover:text-cyan-600 dark:text-slate-600 dark:hover:text-cyan-400"
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-[11px] text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-400"
       >
         the stack I run ↓
       </a>

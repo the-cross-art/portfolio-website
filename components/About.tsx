@@ -10,39 +10,31 @@ export default function About() {
 
         <div className="grid md:grid-cols-3 gap-12 items-start">
 
-          {/* Bio */}
           <div className="md:col-span-2 space-y-5 text-slate-700 dark:text-slate-400 leading-relaxed text-[15px]">
             <p>
               I studied{' '}
-              <span className="text-slate-900 dark:text-slate-200">Civil Engineering</span> at BIT Sindri,
-              Dhanbad — graduating with an 8.99 CGPA in 2023. While most of my classmates went
-              into construction, I was in my dorm room learning to code. No CS degree, no
-              bootcamp — just curiosity and an obsession with building things that work.
+              <span className="text-slate-900 dark:text-slate-200">Civil Engineering</span> at BIT Sindri
+              (B.Tech, 2023) and taught myself software engineering.
             </p>
             <p>
-              I taught myself software engineering, data engineering, and then ML infrastructure
-              from the ground up. That journey took me from a Full-Stack intern to a Data Engineer
-              at Episource (acquired by Optum), and eventually to building production ML systems
-              at <span className="text-slate-900 dark:text-slate-200">Optum (UnitedHealth Group)</span> for 3+ years —
-              where I also managed networking for both dev and prod Kubernetes clusters,
-              including firewall security, VPC configuration, and compliance policies.
+              At <span className="text-slate-900 dark:text-slate-200">Optum (UnitedHealth Group)</span> I spent
+              3+ years on MLOps, running ML pipelines and model serving on SageMaker, and ran
+              networking for the dev and prod Kubernetes clusters.
             </p>
             <p>
               Today I&apos;m an{' '}
               <span className="text-slate-900 dark:text-slate-200">AI Applied Engineer II at QuillBot</span>,
               where I own the LLM serving infrastructure for 50M+ users. I work across the full
-              inference stack — from model optimization (LoRA, QLoRA, quantization) to serving
-              layers (vLLM, SGLang, Triton) to orchestration on Kubernetes. I shipped{' '}
+              inference stack, from model optimization (LoRA, QLoRA, quantization) to serving
+              (vLLM, SGLang, Triton) and Kubernetes orchestration. I shipped{' '}
               <span className="text-slate-900 dark:text-slate-200">Rengoku</span>, a production Kubernetes
               sidecar that handles async LLM inference at 5,000+ pages per batch.
             </p>
             <p>
               I also write. My articles cover GPU inference internals, connection-level overload
-              protection on Kubernetes, and capacity-aware LLM serving. I believe in sharing what
-              I learn in the open.
+              protection on Kubernetes, and capacity-aware LLM serving.
             </p>
 
-            {/* Stats */}
             <div className="grid grid-cols-3 gap-4 pt-4">
               {[
                 { value: '50M+',  label: 'users served'   },
@@ -53,20 +45,22 @@ export default function About() {
                   key={label}
                   className="border border-black/[0.07] dark:border-white/[0.07] rounded-xl p-4 text-center bg-white/80 dark:bg-white/[0.02]"
                 >
-                  <p className="text-2xl font-bold text-cyan-600 dark:text-cyan-400 font-mono">{value}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-500 mt-1">{label}</p>
+                  <p className="text-2xl font-bold text-cyan-700 dark:text-cyan-400 font-mono">{value}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">{label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Photo + quick facts */}
           <div className="space-y-6">
             <div className="rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/imran.jpeg"
+                src="/imran.webp"
                 alt="Imran Nazir"
+                width={720}
+                height={1045}
+                loading="lazy"
                 className="w-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
               />
             </div>
@@ -77,10 +71,10 @@ export default function About() {
                 { k: 'role',     v: 'AI Applied Eng. II'  },
                 { k: 'company',  v: 'QuillBot · Learneo'  },
                 { k: 'focus',    v: 'LLM Infra · GPUs'    },
-                { k: 'edu',      v: 'Civil Eng → ML Infra'},
+                { k: 'edu',      v: 'B.Tech Civil Eng, BIT Sindri' },
               ].map(({ k, v }) => (
                 <div key={k} className="flex gap-3">
-                  <span className="font-mono text-slate-500 dark:text-slate-600 w-16 shrink-0 text-xs pt-0.5">{k}</span>
+                  <span className="font-mono text-slate-600 dark:text-slate-400 w-16 shrink-0 text-xs pt-0.5">{k}</span>
                   <span className="text-slate-700 dark:text-slate-400 text-sm">{v}</span>
                 </div>
               ))}

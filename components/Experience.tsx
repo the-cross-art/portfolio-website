@@ -5,7 +5,9 @@ const experiences = [
     period: 'Sep 2026 – Present',
     location: 'Remote · Bangalore',
     current: true,
+    progression: null,
     highlights: [
+      'Deployed llm-d end to end, including prefill/decode disaggregation and prefix-cache-aware routing',
       'Building and maintaining LLM serving infrastructure for 50M+ users',
       'Owning model deployment, versioning, monitoring, and rollback pipelines',
       'Stack: vLLM, Kubernetes, Python, MLflow',
@@ -13,12 +15,13 @@ const experiences = [
   },
   {
     company: 'Optum (UnitedHealth Group)',
-    role: 'MLOps and Data Platform Engineer',
+    role: 'Sr. Data Scientist | MLOps',
     period: 'Jul 2023 – Sep 2026',
     location: 'Mumbai, India',
     current: false,
+    progression: 'Associate Data Engineer (Jul 2023) → Data Engineer I (Apr 2024) → Sr. Data Scientist',
     highlights: [
-      'Built Rengoku — a production Kubernetes sidecar for async LLM inference (SQS → Qwen 2.5B → S3), achieving 5,000+ pages/batch via SOLID principles and dependency injection',
+      'Built Rengoku, a production Kubernetes sidecar for async LLM inference (SQS → Qwen 2.5B → S3) that handles 5,000+ pages per batch',
       'Led migration of model serving to AWS SageMaker Async via Terraform IaC; designed CI/CD pipelines with GitHub Actions',
       'Architected data pipelines with Kafka, DynamoDB, and Snowflake; led MLOps automation testing to improve end-to-end model stability',
     ],
@@ -29,6 +32,7 @@ const experiences = [
     period: 'Jan 2022 – Jun 2023',
     location: 'Remote',
     current: false,
+    progression: null,
     highlights: [
       'Optimised memory load in Airflow DAGs for complex multi-step pipeline orchestration',
       'Built Docker microservice architecture with AppWrite; integrated external APIs into No-Code apps',
@@ -69,23 +73,26 @@ export default function Experience() {
                       <div className="flex items-center gap-2 mb-1">
                         <h3 className="text-slate-900 dark:text-slate-100 font-semibold">{exp.company}</h3>
                         {exp.current && (
-                          <span className="px-2 py-0.5 bg-cyan-50 dark:bg-cyan-400/10 border border-cyan-200 dark:border-cyan-400/25 rounded text-cyan-600 dark:text-cyan-400 text-[10px] font-mono">
+                          <span className="px-2 py-0.5 bg-cyan-50 dark:bg-cyan-400/10 border border-cyan-200 dark:border-cyan-400/25 rounded text-cyan-700 dark:text-cyan-400 text-[10px] font-mono">
                             current
                           </span>
                         )}
                       </div>
-                      <p className="font-mono text-cyan-600 dark:text-cyan-400 text-sm">{exp.role}</p>
+                      <p className="font-mono text-cyan-700 dark:text-cyan-400 text-sm">{exp.role}</p>
+                      {exp.progression && (
+                        <p className="font-mono text-slate-600 dark:text-slate-400 text-xs mt-1">{exp.progression}</p>
+                      )}
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="font-mono text-slate-400 dark:text-slate-500 text-xs">{exp.period}</p>
-                      <p className="font-mono text-slate-300 dark:text-slate-600 text-xs mt-0.5">{exp.location}</p>
+                      <p className="font-mono text-slate-600 dark:text-slate-400 text-xs">{exp.period}</p>
+                      <p className="font-mono text-slate-600 dark:text-slate-400 text-xs mt-0.5">{exp.location}</p>
                     </div>
                   </div>
 
                   <ul className="space-y-2.5">
                     {exp.highlights.map((h, i) => (
                       <li key={i} className="flex gap-3 text-sm text-slate-700 dark:text-slate-400 leading-relaxed">
-                        <span className="text-cyan-500 dark:text-cyan-400 mt-0.5 shrink-0 text-xs">›</span>
+                        <span className="text-cyan-700 dark:text-cyan-400 mt-0.5 shrink-0 text-xs">›</span>
                         <span>{h}</span>
                       </li>
                     ))}
@@ -95,17 +102,16 @@ export default function Experience() {
             ))}
           </div>
 
-          {/* Education footnote */}
           <div className="md:pl-10 mt-6">
             <div className="border border-black/[0.05] dark:border-white/[0.05] rounded-2xl px-6 py-4 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-slate-500 dark:text-slate-500 text-sm">
+                <p className="text-slate-600 dark:text-slate-400 text-sm">
                   <span className="text-slate-700 dark:text-slate-400">B.Tech Civil Engineering</span>
                   {' '}· BIT Sindri, Dhanbad
                 </p>
-                <p className="font-mono text-slate-400 dark:text-slate-600 text-xs mt-0.5">CGPA 8.99 &nbsp;·&nbsp; 2019–2023</p>
+                <p className="font-mono text-slate-600 dark:text-slate-400 text-xs mt-0.5">CGPA 8.99 &nbsp;·&nbsp; 2019–2023</p>
               </div>
-              <span className="font-mono text-[10px] text-slate-400 dark:text-slate-700 border border-black/[0.06] dark:border-white/[0.05] rounded px-2 py-1">
+              <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400 border border-black/[0.06] dark:border-white/[0.05] rounded px-2 py-1">
                 foundation
               </span>
             </div>

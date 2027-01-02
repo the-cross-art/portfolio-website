@@ -8,7 +8,7 @@ import Footer from '@/components/Footer'
 const StackScene = dynamic(() => import('@/components/StackScene'), { ssr: false })
 
 export const metadata: Metadata = {
-  title: 'LLM Inference Stack — Imran Nazir',
+  title: 'LLM Inference Stack | Imran Nazir',
   description:
     'An interactive isometric model of the production LLM serving stack: edge, gateway, routing, cluster and GPU pools.',
 }
@@ -25,7 +25,7 @@ export default function StackPage() {
               <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
                 LLM inference stack
               </h1>
-              <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-500">
+              <p className="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400">
                 The same topology as the diagram on the home page, as a thing you can
                 turn over. The nesting is the point — orbit around and you can see what
                 sits inside the cluster, and what sits inside the network but outside it.
@@ -33,7 +33,7 @@ export default function StackPage() {
             </div>
             <a
               href="/#architecture"
-              className="font-mono text-xs text-slate-500 transition-colors hover:text-cyan-600 dark:hover:text-cyan-400"
+              className="font-mono text-xs text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-400"
             >
               ← back to the diagram
             </a>
@@ -51,7 +51,7 @@ export default function StackPage() {
             ].map(([c, label]) => (
               <span key={label} className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-sm" style={{ background: c }} />
-                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-600">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   {label}
                 </span>
               </span>

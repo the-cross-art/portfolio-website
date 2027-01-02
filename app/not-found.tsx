@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import AsciiField from '@/components/AsciiField'
 
 export const metadata: Metadata = {
-  title: 'Not found — Imran Nazir',
+  title: 'Not found | Imran Nazir',
   description: 'That page moved or never existed.',
 }
 
@@ -25,15 +25,15 @@ export default function NotFound() {
       <AsciiField />
 
       <div className="relative z-10 mx-auto max-w-xl text-center">
-        <p className="font-mono text-sm text-slate-400 dark:text-slate-600">
-          <span className="text-cyan-600 dark:text-cyan-500">~</span> $ cat that-page
+        <p className="font-mono text-sm text-slate-600 dark:text-slate-400">
+          <span className="text-cyan-700 dark:text-cyan-500">~</span> $ cat that-page
         </p>
 
         <h1 className="mt-6 font-mono text-7xl font-bold tracking-tight text-slate-900 sm:text-8xl dark:text-slate-100">
           404
         </h1>
 
-        <p className="mt-5 font-mono text-[13px] text-slate-500 dark:text-slate-500">
+        <p className="mt-5 font-mono text-[13px] text-slate-600 dark:text-slate-400">
           cat: that-page: No such file or directory
         </p>
 
